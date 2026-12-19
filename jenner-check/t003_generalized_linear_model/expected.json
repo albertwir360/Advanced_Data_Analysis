@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T12:44:17.680751Z",
+  "_captured_run_id": "r_ed96d51bb9584f809089438e89b714a7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.USCRIME has 47 observations and 14 variables.",
+    "NOTE: The data set WORK.GHQ has 22 observations and 5 variables.",
+    "NOTE: The data set WORK.OZKIDS has 154 observations and 6 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.OZKIDS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

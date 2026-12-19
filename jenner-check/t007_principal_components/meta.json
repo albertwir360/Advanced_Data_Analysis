@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_principal_components",
+  "source_file": "[10]_Principal_Component_Analysis/Principal_Component_Analysis.sas",
+  "source_blob_sha": "ef431e8783107c955c512507333cb100b82f8527",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "OLYMPIC.DAT and PAIN.DAT inlined as datalines in place of the empty infile paths"
+}

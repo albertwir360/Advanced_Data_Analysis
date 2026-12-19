@@ -1,0 +1,850 @@
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: R                                                  
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares     Square   F Value    Pr > F
+                           ---------------  --------  --------  ---------  --------  --------
+                           Model                   5     50206      10041     22.13    <.0001
+                           Error                  41     18604  453.74745                    
+                           Corrected Total        46     68809                               
+
+                                                  Parameter Estimates                                 
+
+                                       Parameter  Standard                                            
+                 Variable         DF    Estimate     Error   t Value  Pr > |t|   Type I SS  Type II SS
+                 ---------  --------  ----------  --------  --------  --------  ----------  ----------
+                 Intercept         1  -524.37433  95.11557     -5.51    <.0001      385014       13791
+                 Ex0               1     1.23312   0.14163      8.71    <.0001       32533       34394
+                 X                 1     0.63493   0.14685      4.32    <.0001  7398.18643  8482.73176
+                 Ed                1     2.03077   0.47419      4.28    0.0001  5870.49757  8322.11780
+                 Age               1     1.01982   0.35320      2.89    0.0062  2394.04639  3782.81167
+                 U2                1     0.91361   0.43409      2.10    0.0415  2009.88258  2009.88258
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     2
+
+                                                   The GLM Procedure
+                                                 Dependent Variable: R                      
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ex0              1  32533.01823  32533.01823     71.70    <.0001
+                            X                1   7398.18643   7398.18643     16.30    0.0002
+                            Ed               1   5870.49757   5870.49757     12.94    0.0009
+                            Age              1   2394.04639   2394.04639      5.28    0.0268
+                            U2               1   2009.88258   2009.88258      4.43    0.0415
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ex0              1  34394.36461  34394.36461     75.80    <.0001
+                            X                1   8482.73176   8482.73176     18.69    <.0001
+                            Ed               1   8322.11780   8322.11780     18.34    0.0001
+                            Age              1   3782.81167   3782.81167      8.34    0.0062
+                            U2               1   2009.88258   2009.88258      4.43    0.0415
+
+                                                            Standard                    
+                                Parameter      Estimate        Error   t Value  Pr > |t|
+                                ---------  ------------  -----------  --------  --------
+                                Intercept  -524.3743270  95.11556924     -5.51    <.0001
+                                Ex0           1.2331222   0.14163467      8.71    <.0001
+                                X             0.6349257   0.14684600      4.32    <.0001
+                                Ed            2.0307726   0.47418898      4.28    0.0001
+                                Age           1.0198219   0.35320273      2.89    0.0062
+                                U2            0.9136081   0.43409194      2.10    0.0415
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     3
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            WORK.USCRIME
+                                            Distribution              Normal
+                                            Link Function           Identity
+                                            Dependent Variable             R
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                
+
+                                                             Wald 95% Confidence Limits
+   Parameter                  DF   Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+   ---------  --------  --------  ---------  --------------  ------------  ------------  ---------------  ----------
+   Intercept                   1  -524.3743         88.8371     -698.4919     -350.2567            34.84      <.0001
+   Ex0                         1     1.2331          0.1323        0.9738        1.4924            86.89      <.0001
+   X                           1     0.6349          0.1372        0.3661        0.9037            21.43      <.0001
+   Ed                          1     2.0308          0.4429        1.1627        2.8988            21.02      <.0001
+   Age                         1     1.0198          0.3299        0.3733        1.6664             9.56      0.0020
+   U2                          1     0.9136          0.4054        0.1190        1.7083             5.08      0.0242
+   Scale                       1    19.8953          2.0520       16.2538       24.3526                             
+
+                             Note: The scale parameter was estimated by maximum likelihood.
+
+                                         Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF       Value  Value/DF
+                                ------------------------  --------  ----------  --------
+                                Deviance                        41  18603.6454  453.7474
+                                Scaled Deviance                 41     47.0000    1.1463
+                                Pearson Chi-Square              41  18603.6454  453.7474
+                                Scaled Pearson X2               41     47.0000    1.1463
+                                Log Likelihood                       -207.2428          
+                                Full Log Likelihood                  -207.2428          
+                                AIC (smaller is better)               428.4856          
+                                AICC (smaller is better)              431.3574          
+                                BIC (smaller is better)               441.4366          
+
+                                           LR Statistics For Type 1 Analysis           
+
+                                Source       Deviance        DF  Chi-Square  Pr > ChiSq
+                                ---------  ----------  --------  ----------  ----------
+                                Intercept  68809.2766                                  
+                                Ex0        36276.2584         1       30.09      <.0001
+                                X          28878.0719         1       10.72      0.0011
+                                Ed         23007.5744         1       10.68      0.0011
+                                Age        20613.5280         1        5.16      0.0231
+                                U2         18603.6454         1        4.82      0.0281
+
+                                           LR Statistics For Type 3 Analysis     
+
+                                       Source          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       Ex0              1       49.20      <.0001
+                                       X                1       17.66      <.0001
+                                       Ed               1       17.38      <.0001
+                                       Age              1        8.70      0.0032
+                                       U2               1        4.82      0.0281
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     4
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                    WORK.GHQ        
+                                      Response Variable (Events)  cases           
+                                      Response Variable (Trials)  total           
+                                      Model                       binary logit    
+                                      Optimization Technique      Fisher's scoring
+
+                                                Class Level Information       
+
+                                                              Design Variables
+                                          Class     Value                     
+                                          --------  --------  ----------------
+                                          sex       F                        1
+                                                    M                        0
+
+                                              Type 3 Analysis of Effects           
+
+                                    Effect          DF  Wald Chi-Square  Pr > ChiSq
+                                    --------  --------  ---------------  ----------
+                                    ghq              1          61.8891      <.0001
+                                    sex              1           4.6446      0.0312
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1   -3.4296          0.4627          54.9390      <.0001
+                  ghq                         1    0.7791          0.0990          61.8891      <.0001
+                  sex        F                1    0.9361          0.4343           4.6446      0.0312
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     5
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information          
+
+                                          Item                           Value
+                                          --------------------------  --------
+                                          Data Set                    WORK.GHQ
+                                          Distribution                Binomial
+                                          Link Function                  Logit
+                                          Response Variable (Events)     cases
+                                          Response Variable (Trials)     total
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1   -3.4296          0.4627       -4.3365       -2.5227            54.94      <.0001
+    ghq                         1    0.7791          0.0990        0.5850        0.9732            61.89      <.0001
+    sex        F                1    0.9361          0.4343        0.0848        1.7874             4.64      0.0311
+    sex        M                0    0.0000          0.0000        0.0000        0.0000                .           .
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        19   11.1130    0.5849
+                                 Scaled Deviance                 19   11.1130    0.5849
+                                 Pearson Chi-Square              19   12.9254    0.6803
+                                 Scaled Pearson X2               19   12.9254    0.6803
+                                 Log Likelihood                      -95.0631          
+                                 Full Log Likelihood                 -23.5437          
+                                 AIC (smaller is better)              53.0875          
+                                 AICC (smaller is better)             54.4208          
+                                 BIC (smaller is better)              56.3606          
+
+                                           LR Statistics For Type 3 Analysis     
+
+                                       Source          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       ghq              1      119.18      <.0001
+                                       sex              1        5.12      0.0236
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     6
+
+                                 Obs    cell    origin    sex    grade    type    days
+
+                                   1      1       A        M      F0       SL       2
+                                   2      1       A        M      F0       SL      11
+                                   3      1       A        M      F0       SL      14
+                                   4      2       A        M      F0       AL       5
+                                   5      2       A        M      F0       AL       5
+                                   6      2       A        M      F0       AL      13
+                                   7      2       A        M      F0       AL      20
+                                   8      2       A        M      F0       AL      22
+                                   9      3       A        M      F1       SL       6
+                                  10      3       A        M      F1       SL       6
+                                  11      3       A        M      F1       SL      15
+                                  12      4       A        M      F1       AL       7
+                                  13      4       A        M      F1       AL      14
+                                  14      5       A        M      F2       SL       6
+                                  15      5       A        M      F2       SL      32
+                                  16      5       A        M      F2       SL      53
+                                  17      5       A        M      F2       SL      57
+                                  18      6       A        M      F2       AL      14
+                                  19      6       A        M      F2       AL      16
+                                  20      6       A        M      F2       AL      16
+                                  21      6       A        M      F2       AL      17
+                                  22      6       A        M      F2       AL      40
+                                  23      6       A        M      F2       AL      43
+                                  24      6       A        M      F2       AL      46
+                                  25      7       A        M      F3       SL      12
+                                  26      7       A        M      F3       SL      15
+                                  27      8       A        M      F3       AL       8
+                                  28      8       A        M      F3       AL      23
+                                  29      8       A        M      F3       AL      23
+                                  30      8       A        M      F3       AL      28
+                                  31      8       A        M      F3       AL      34
+                                  32      8       A        M      F3       AL      36
+                                  33      8       A        M      F3       AL      38
+                                  34      9       A        F      F0       SL       3
+                                  35     10       A        F      F0       AL       5
+                                  36     10       A        F      F0       AL      11
+                                  37     10       A        F      F0       AL      24
+                                  38     10       A        F      F0       AL      45
+                                  39     11       A        F      F1       SL       5
+                                  40     11       A        F      F1       SL       6
+                                  41     11       A        F      F1       SL       6
+                                  42     11       A        F      F1       SL       9
+                                  43     11       A        F      F1       SL      13
+                                  44     11       A        F      F1       SL      23
+                                  45     11       A        F      F1       SL      25
+                                  46     11       A        F      F1       SL      32
+                                  47     11       A        F      F1       SL      53
+                                  48     11       A        F      F1       SL      54
+                                  49     12       A        F      F1       AL       5
+                                  50     12       A        F      F1       AL       5
+                                  51     12       A        F      F1       AL      11
+                                  52     12       A        F      F1       AL      17
+                                  53     12       A        F      F1       AL      19
+                                  54     13       A        F      F2       SL       8
+                                  55     13       A        F      F2       SL      13
+                                  56     13       A        F      F2       SL      14
+                                  57     13       A        F      F2       SL      20
+                                  58     13       A        F      F2       SL      47
+                                  59     13       A        F      F2       SL      48
+                                  60     13       A        F      F2       SL      60
+                                  61     13       A        F      F2       SL      81
+                                  62     14       A        F      F2       AL       2
+                                  63     15       A        F      F3       SL       5
+                                  64     15       A        F      F3       SL       9
+                                  65     15       A        F      F3       SL       7
+                                  66     16       A        F      F3       AL       0
+                                  67     16       A        F      F3       AL       2
+                                  68     16       A        F      F3       AL       3
+                                  69     16       A        F      F3       AL       5
+                                  70     16       A        F      F3       AL      10
+                                  71     16       A        F      F3       AL      14
+                                  72     16       A        F      F3       AL      21
+                                  73     16       A        F      F3       AL      36
+                                  74     16       A        F      F3       AL      40
+                                  75     17       N        M      F0       SL       6
+                                  76     17       N        M      F0       SL      17
+                                  77     17       N        M      F0       SL      67
+                                  78     18       N        M      F0       AL       0
+                                  79     18       N        M      F0       AL       0
+                                  80     18       N        M      F0       AL       2
+                                  81     18       N        M      F0       AL       7
+                                  82     18       N        M      F0       AL      11
+                                  83     18       N        M      F0       AL      12
+                                  84     19       N        M      F1       SL       0
+                                  85     19       N        M      F1       SL       0
+                                  86     19       N        M      F1       SL       5
+                                  87     19       N        M      F1       SL       5
+                                  88     19       N        M      F1       SL       5
+                                  89     19       N        M      F1       SL      11
+                                  90     19       N        M      F1       SL      17
+                                  91     20       N        M      F1       AL       3
+                                  92     20       N        M      F1       AL       3
+                                  93     21       N        M      F2       SL      22
+                                  94     21       N        M      F2       SL      30
+                                  95     21       N        M      F2       SL      36
+                                  96     22       N        M      F2       AL       8
+                                  97     22       N        M      F2       AL       0
+                                  98     22       N        M      F2       AL       1
+                                  99     22       N        M      F2       AL       5
+                                 100     22       N        M      F2       AL       7
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     7
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information       
+
+                                            Item                      Value
+                                            ------------------  -----------
+                                            Data Set            WORK.OZKIDS
+                                            Distribution            Poisson
+                                            Link Function               Log
+                                            Dependent Variable         days
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1    2.4913          0.0935        2.3080        2.6746           709.87      <.0001
+    origin     A                1    0.6479          0.0725        0.5057        0.7901            79.76      <.0001
+    origin     N                0    0.0000          0.0000        0.0000        0.0000                .           .
+    sex        F                1   -0.0340          0.0537       -0.1392        0.0712             0.40      0.5268
+    sex        M                0    0.0000          0.0000        0.0000        0.0000                .           .
+    grade      F0               1   -0.0687          0.0804       -0.2263        0.0889             0.73      0.3930
+    grade      F1               1   -0.2851          0.0778       -0.4376       -0.1326            13.43      0.0002
+    grade      F2               1    0.4365          0.0673        0.3045        0.5684            42.03      <.0001
+    grade      F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+    type       AL               1   -0.3481          0.0513       -0.4486       -0.2476            46.05      <.0001
+    type       SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+    Scale                       0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        93  1165.5877   12.5332
+                                Scaled Deviance                 93  1165.5877   12.5332
+                                Pearson Chi-Square              93  1277.3403   13.7348
+                                Scaled Pearson X2               93  1277.3403   13.7348
+                                Log Likelihood                      3542.0516          
+                                Full Log Likelihood                 -789.5495          
+                                AIC (smaller is better)             1593.0990          
+                                AICC (smaller is better)            1594.3164          
+                                BIC (smaller is better)             1611.3352          
+
+                                           LR Statistics For Type 1 Analysis           
+
+                                 Source      Deviance        DF  Chi-Square  Pr > ChiSq
+                                 ---------  ---------  --------  ----------  ----------
+                                 Intercept  1484.7904                                  
+                                 origin     1372.9265         1      111.86      <.0001
+                                 sex        1371.6008         1        1.33      0.2496
+                                 grade      1211.8369         3      159.76      <.0001
+                                 type       1165.5877         1       46.25      <.0001
+
+                                           LR Statistics For Type 3 Analysis     
+
+                                       Source          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       origin           1       85.44      <.0001
+                                       sex              1        0.40      0.5269
+                                       grade            3      147.46      <.0001
+                                       type             1       46.25      <.0001
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     8
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information       
+
+                                            Item                      Value
+                                            ------------------  -----------
+                                            Data Set            WORK.OZKIDS
+                                            Distribution            Poisson
+                                            Link Function               Log
+                                            Dependent Variable         days
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1    2.4913          0.3310        1.8425        3.1401            56.64      <.0001
+    origin     A                1    0.6479          0.2568        0.1445        1.1513             6.36      0.0116
+    origin     N                0    0.0000          0.0000        0.0000        0.0000                .           .
+    sex        F                1   -0.0340          0.1901       -0.4065        0.3385             0.03      0.8581
+    sex        M                0    0.0000          0.0000        0.0000        0.0000                .           .
+    grade      F0               1   -0.0687          0.2847       -0.6268        0.4894             0.06      0.8093
+    grade      F1               1   -0.2851          0.2754       -0.8250        0.2548             1.07      0.3006
+    grade      F2               1    0.4365          0.2383       -0.0307        0.9036             3.35      0.0671
+    grade      F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+    type       AL               1   -0.3481          0.1816       -0.7040        0.0078             3.67      0.0552
+    type       SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+    Scale                       0    3.5402          0.0000        3.5402        3.5402                             
+
+                      Note: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        93  1165.5877   12.5332
+                                Scaled Deviance                 93    93.0000    1.0000
+                                Pearson Chi-Square              93  1277.3403   13.7348
+                                Scaled Pearson X2               93   101.9165    1.0959
+                                Log Likelihood                       282.6135          
+                                Full Log Likelihood                 -789.5495          
+                                AIC (smaller is better)             1593.0990          
+                                AICC (smaller is better)            1594.3164          
+                                BIC (smaller is better)             1611.3352          
+
+                                           LR Statistics For Type 1 Analysis                          
+
+                  Source      Deviance    Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                  ---------  ---------  --------  --------  --------  --------  ----------  ----------
+                  Intercept  1484.7904                                                                
+                  origin     1372.9265         1        93      8.93    0.0036        8.93      0.0028
+                  sex        1371.6008         1        93      0.11    0.7457        0.11      0.7450
+                  grade      1211.8369         3        93      4.25    0.0074       12.75      0.0052
+                  type       1165.5877         1        93      3.69    0.0578        3.69      0.0547
+
+                                           LR Statistics For Type 3 Analysis                    
+
+                        Source      Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                        --------  --------  --------  --------  --------  ----------  ----------
+                        origin           1        93      6.82    0.0105        6.82      0.0090
+                        sex              1        93      0.03    0.8586        0.03      0.8582
+                        grade            3        93      3.92    0.0110       11.77      0.0082
+                        type             1        93      3.69    0.0578        3.69      0.0547
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     9
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information       
+
+                                            Item                      Value
+                                            ------------------  -----------
+                                            Data Set            WORK.OZKIDS
+                                            Distribution            Poisson
+                                            Link Function               Log
+                                            Dependent Variable         days
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            origin           2  A N        
+                                            sex              2  F M        
+                                            grade            4  F0 F1 F2 F3
+                                            type             2  AL SL      
+
+                                     Analysis Of Maximum Likelihood Parameter Estimates                                      
+
+                                                                      Wald 95% Confidence Limits
+Parameter                               DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+------------  --------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+Intercept                                1    2.1585          0.6597        0.8654        3.4515            10.70      0.0011
+origin        A                          1    0.2171          0.3945       -0.5560        0.9903             0.30      0.5820
+origin        N                          0    0.0000          0.0000        0.0000        0.0000                .           .
+sex           F                          1   -0.1976          0.5554       -1.2863        0.8910             0.13      0.7220
+sex           M                          0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*sex    A         F                0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*sex    A         M                0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*sex    N         M                0    0.0000          0.0000        0.0000        0.0000                .           .
+grade         F0                         1    1.1292          0.7234       -0.2886        2.5470             2.44      0.1185
+grade         F1                         1   -0.2513          0.7980       -1.8153        1.3127             0.10      0.7528
+grade         F2                         1    1.2811          0.5887        0.1273        2.4350             4.74      0.0295
+grade         F3                         0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*grade  A         F0               1   -1.4604          0.6429       -2.7206       -0.2003             5.16      0.0231
+origin*grade  A         F1               1    0.1573          0.7729       -1.3577        1.6722             0.04      0.8388
+origin*grade  A         F2               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*grade  A         F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*grade  N         F0               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*grade  N         F1               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*grade  N         F2               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*grade     F         F0               1    0.9558          0.5887       -0.1980        2.1096             2.64      0.1045
+sex*grade     F         F1               1    1.0048          0.6612       -0.2911        2.3007             2.31      0.1286
+sex*grade     F         F2               1    0.0910          0.5864       -1.0584        1.2404             0.02      0.8767
+sex*grade     F         F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*grade     M         F0               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*grade     M         F1               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*grade     M         F2               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*grade     M         F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+type          AL                         1   -0.9737          0.7906       -2.5233        0.5759             1.52      0.2181
+type          SL                         0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*type   A         AL               1    1.9277          0.6292        0.6946        3.1608             9.39      0.0022
+origin*type   A         SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*type   N         AL               0    0.0000          0.0000        0.0000        0.0000                .           .
+origin*type   N         SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*type      F         AL               1   -0.4968          0.5068       -1.4901        0.4966             0.96      0.3270
+sex*type      F         SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*type      M         AL               0    0.0000          0.0000        0.0000        0.0000                .           .
+sex*type      M         SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+grade*type    F0        AL               1   -0.3762          0.7151       -1.7778        1.0254             0.28      0.5989
+grade*type    F0        SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+grade*type    F1        AL               1   -1.0042          0.6568       -2.2914        0.2831             2.34      0.1263
+grade*type    F1        SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+grade*type    F2        AL               1   -1.3359          0.6166       -2.5445       -0.1274             4.69      0.0303
+grade*type    F2        SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+grade*type    F3        AL               0    0.0000          0.0000        0.0000        0.0000                .           .
+grade*type    F3        SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+Scale                                    0    3.2014          0.0000        3.2014        3.2014                             
+
+                      Note: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        83   850.6388   10.2487
+                                Scaled Deviance                 83    83.0000    1.0000
+                                Pearson Chi-Square              83   828.1672    9.9779
+                                Scaled Pearson X2               83    80.8074    0.9736
+                                Log Likelihood                       360.9765          
+                                Full Log Likelihood                 -632.0751          
+                                AIC (smaller is better)             1298.1501          
+                                AICC (smaller is better)            1305.6136          
+                                BIC (smaller is better)             1342.4380          
+
+                                           LR Statistics For Type 1 Analysis                           
+
+                Source         Deviance    Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                ------------  ---------  --------  --------  --------  --------  ----------  ----------
+                Intercept     1484.7904                                                                
+                origin        1372.9265         1        83     10.91    0.0014       10.91      0.0010
+                sex           1371.6008         1        83      0.13    0.7200        0.13      0.7191
+                origin*sex    1371.6008         0        83      0.00    1.0000        0.00      1.0000
+                grade         1211.8369         3        83      5.20    0.0024       15.59      0.0014
+                origin*grade  1171.2249         2        83      1.98    0.1444        3.96      0.1379
+                sex*grade     1103.0789         3        83      2.22    0.0923        6.65      0.0840
+                type          1053.4419         1        83      4.84    0.0305        4.84      0.0278
+                origin*type    932.8435         1        83     11.77    0.0009       11.77      0.0006
+                sex*type       925.8355         1        83      0.68    0.4107        0.68      0.4083
+                grade*type     850.6388         3        83      2.45    0.0696        7.34      0.0619
+
+                                           LR Statistics For Type 3 Analysis                      
+
+                      Source          Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                      ------------  --------  --------  --------  --------  ----------  ----------
+                      origin               1        83      5.15    0.0259        5.15      0.0233
+                      sex                  1        83      0.10    0.7475        0.10      0.7467
+                      grade                3        83      2.42    0.0716        7.27      0.0638
+                      origin*grade         2        83      3.18    0.0466        6.37      0.0415
+                      sex*grade            3        83      1.78    0.1580        5.33      0.1492
+                      type                 1        83      9.81    0.0024        9.81      0.0017
+                      origin*type          1        83     11.36    0.0011       11.36      0.0008
+                      sex*type             1        83      0.98    0.3249        0.98      0.3220
+                      grade*type           3        83      2.45    0.0696        7.34      0.0619
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    10
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information       
+
+                                            Item                      Value
+                                            ------------------  -----------
+                                            Data Set            WORK.OZKIDS
+                                            Distribution            Poisson
+                                            Link Function               Log
+                                            Dependent Variable         days
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            origin           2  A N        
+                                            sex              2  F M        
+                                            grade            4  F0 F1 F2 F3
+                                            type             2  AL SL      
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1    2.4913          0.2975        1.9081        3.0745            70.11      <.0001
+    origin     A                1    0.6479          0.2308        0.1955        1.1003             7.88      0.0050
+    origin     N                0    0.0000          0.0000        0.0000        0.0000                .           .
+    sex        F                1   -0.0340          0.1708       -0.3688        0.3009             0.04      0.8423
+    sex        M                0    0.0000          0.0000        0.0000        0.0000                .           .
+    grade      F0               1   -0.0687          0.2559       -0.5703        0.4329             0.07      0.7884
+    grade      F1               1   -0.2851          0.2476       -0.7703        0.2001             1.33      0.2495
+    grade      F2               1    0.4365          0.2142        0.0166        0.8563             4.15      0.0416
+    grade      F3               0    0.0000          0.0000        0.0000        0.0000                .           .
+    type       AL               1   -0.3481          0.1632       -0.6680       -0.0282             4.55      0.0329
+    type       SL               0    0.0000          0.0000        0.0000        0.0000                .           .
+    Scale                       0    3.1820          0.0000        3.1820        3.1820                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        93  1165.5877   12.5332
+                                Scaled Deviance                 93   115.1184    1.2378
+                                Pearson Chi-Square              93  1277.3403   13.7348
+                                Scaled Pearson X2               93   126.1555    1.3565
+                                Log Likelihood                       349.8280          
+                                Full Log Likelihood                 -789.5495          
+                                AIC (smaller is better)             1593.0990          
+                                AICC (smaller is better)            1594.3164          
+                                BIC (smaller is better)             1611.3352          
+
+                                           LR Statistics For Type 1 Analysis                          
+
+                  Source      Deviance    Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                  ---------  ---------  --------  --------  --------  --------  ----------  ----------
+                  Intercept  1484.7904                                                                
+                  origin     1372.9265         1        93     11.05    0.0013       11.05      0.0009
+                  sex        1371.6008         1        93      0.13    0.7183        0.13      0.7175
+                  grade      1211.8369         3        93      5.26    0.0021       15.78      0.0013
+                  type       1165.5877         1        93      4.57    0.0352        4.57      0.0326
+
+                                           LR Statistics For Type 3 Analysis                    
+
+                        Source      Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                        --------  --------  --------  --------  --------  ----------  ----------
+                        origin           1        93      8.44    0.0046        8.44      0.0037
+                        sex              1        93      0.04    0.8428        0.04      0.8424
+                        grade            3        93      4.85    0.0035       14.56      0.0022
+                        type             1        93      4.57    0.0352        4.57      0.0326
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    11
+
+                                                   The GLM Procedure
+                                               Dependent Variable: days                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   6   5823.54231    970.59039      3.85    0.0018
+                        Error                  93  23458.96769    252.24696                    
+                        Corrected Total        99  29282.51000                                 
+
+                                        R-Square  Coeff Var  Root MSE  days Mean
+                                        --------  ---------  --------  ---------
+                                        0.198874   88.57939  15.88228   17.93000
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            origin           1  1801.610832  1801.610832      7.14    0.0089
+                            sex              1    27.158876    27.158876      0.11    0.7436
+                            grade            3  3044.031627  1014.677209      4.02    0.0097
+                            type             1   950.740976   950.740976      3.77    0.0552
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            origin           1  1371.147858  1371.147858      5.44    0.0219
+                            sex              1     2.364150     2.364150      0.01    0.9231
+                            grade            3  2946.687413   982.229138      3.89    0.0114
+                            type             1   950.740976   950.740976      3.77    0.0552
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    12
+
+                                                             base_           resp_
+                                     Obs    male    treat      n      age      n
+
+                                       1      0       1         7      17       6
+                                       2      0       0        77      20      67
+                                       3      1       1         7      16       4
+                                       4      0       0         5      18       5
+                                       5      1       1        23      22      16
+                                       6      0       0        35      13      31
+                                       7      0       1        11      23       6
+                                       8      1       0        12      34      20
+                                       9      1       0         7      50       7
+                                      10      1       0       318      19     347
+                                      11      1       1       160      17     142
+                                      12      0       1         8      23       1
+                                      13      1       0        20      22      16
+                                      14      1       0        11      30      20
+                                      15      1       0        24      27      26
+                                      16      1       1        34      23      27
+                                      17      0       0        54      22      45
+                                      18      1       1        16      13      10
+                                      19      1       0        30      34      30
+                                      20      0       1        10      23       6
+                                      21      0       1        20      22       5
+                                      22      1       1        12      42       8
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    13
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information      
+
+                                              Item                   Value
+                                              ------------------  --------
+                                              Data Set            WORK.FAP
+                                              Distribution           Gamma
+                                              Link Function            Log
+                                              Dependent Variable    resp_n
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1    3.0155          0.5048        2.0260        4.0049            35.68      <.0001
+    male                        1    0.5093          0.2940       -0.0668        1.0854             3.00      0.0832
+    treat                       1   -0.8358          0.2591       -1.3437       -0.3280            10.40      0.0013
+    base_n                      1    0.0132          0.0027        0.0079        0.0186            23.46      <.0001
+    age                         1   -0.0223          0.0186       -0.0588        0.0142             1.44      0.2306
+    Scale                       1    3.0562          0.8759        1.7428        5.3595                             
+
+                             Note: The scale parameter was estimated by maximum likelihood.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        17    7.5870    0.4463
+                                 Scaled Deviance                 17   23.1875    1.3640
+                                 Pearson Chi-Square              17    5.6485    0.3323
+                                 Scaled Pearson X2               17   17.2630    1.0155
+                                 Log Likelihood                      -80.1699          
+                                 Full Log Likelihood                 -80.1699          
+                                 AIC (smaller is better)             172.3398          
+                                 AICC (smaller is better)            177.9398          
+                                 BIC (smaller is better)             178.8861          
+
+                                           LR Statistics For Type 1 Analysis          
+
+                                 Source     Deviance        DF  Chi-Square  Pr > ChiSq
+                                 ---------  --------  --------  ----------  ----------
+                                 Intercept   40.4236                                  
+                                 male        35.6202         1        3.36      0.0667
+                                 treat       28.2702         1        6.02      0.0142
+                                 base_n       8.0435         1       30.54      <.0001
+                                 age          7.5870         1        1.36      0.2441
+
+                                           LR Statistics For Type 3 Analysis     
+
+                                       Source          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       male             1        2.81      0.0938
+                                       treat            1        8.44      0.0037
+                                       base_n           1       21.62      <.0001
+                                       age              1        1.36      0.2441
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    14
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information      
+
+                                              Item                   Value
+                                              ------------------  --------
+                                              Data Set            WORK.FAP
+                                              Distribution         Poisson
+                                              Link Function            Log
+                                              Dependent Variable    resp_n
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                               
+
+                                                             Wald 95% Confidence Limits
+    Parameter                  DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+    ---------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+    Intercept                   1    3.3610          0.6236        2.1388        4.5832            29.05      <.0001
+    male                        1    0.2814          0.3681       -0.4400        1.0029             0.58      0.4445
+    treat                       1   -0.3183          0.3261       -0.9575        0.3209             0.95      0.3291
+    base_n                      1    0.0089          0.0013        0.0063        0.0115            43.64      <.0001
+    age                         1   -0.0264          0.0243       -0.0741        0.0213             1.18      0.2776
+    Scale                       0    3.3142          0.0000        3.3142        3.3142                             
+
+                      Note: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        17   186.7304   10.9841
+                                Scaled Deviance                 17    17.0000    1.0000
+                                Pearson Chi-Square              17   186.0804   10.9459
+                                Scaled Pearson X2               17    16.9408    0.9965
+                                Log Likelihood                       268.2054          
+                                Full Log Likelihood                 -143.8490          
+                                AIC (smaller is better)              297.6980          
+                                AICC (smaller is better)             301.4480          
+                                BIC (smaller is better)              303.1533          
+
+                                           LR Statistics For Type 1 Analysis                          
+
+                  Source      Deviance    Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                  ---------  ---------  --------  --------  --------  --------  ----------  ----------
+                  Intercept  1603.1250                                                                
+                  male       1441.4620         1        17     14.72    0.0013       14.72      0.0001
+                  treat      1288.8614         1        17     13.89    0.0017       13.89      0.0002
+                  base_n      200.4459         1        17     99.09    <.0001       99.09      <.0001
+                  age         186.7304         1        17      1.25    0.2794        1.25      0.2638
+
+                                           LR Statistics For Type 3 Analysis                    
+
+                        Source      Num DF    Den DF   F Value    Pr > F  Chi-Square  Pr > ChiSq
+                        --------  --------  --------  --------  --------  ----------  ----------
+                        male             1        17      0.59    0.4534        0.59      0.4428
+                        treat            1        17      0.96    0.3405        0.96      0.3268
+                        base_n           1        17     52.62    <.0001       52.62      <.0001
+                        age              1        17      1.25    0.2794        1.25      0.2638
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    15
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information      
+
+                                              Item                   Value
+                                              ------------------  --------
+                                              Data Set            WORK.FAP
+                                              Distribution           Gamma
+                                              Link Function            Log
+                                              Dependent Variable    resp_n
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026    16
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information      
+
+                                              Item                   Value
+                                              ------------------  --------
+                                              Data Set            WORK.FAP
+                                              Distribution         Poisson
+                                              Link Function            Log
+                                              Dependent Variable    resp_n

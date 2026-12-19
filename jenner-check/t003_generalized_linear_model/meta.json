@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_generalized_linear_model",
+  "source_file": "[9]_Generalized_Linear_Model/Generalized_Linear_Model.sas",
+  "source_blob_sha": "fe12020ecf58c665e028ee798286f115e058abe7",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "four .dat files from the repo inlined as datalines in place of the empty infile paths"
+}

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T12:44:22.713961Z",
+  "_captured_run_id": "r_e204b88ab10f4c3f9b53574d9cefc155",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SKULLS has 32 observations and 6 variables.",
+    "NOTE: There were 32 observations read from the data set WORK.SKULLS.",
+    "NOTE: There were 32 observations read from the data set WORK.OUTRESUB.",
+    "NOTE: The data set WORK.POSTPROBS has 64 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

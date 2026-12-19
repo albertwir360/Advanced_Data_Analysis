@@ -1,0 +1,349 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          *data from princomp Procedure>> Getting Started;
+4          data Crime;
+5             input State $1-15 Murder Rape Robbery Assault
+6                   Burglary Larceny Auto_Theft;
+7             datalines;
+58         ;
+
+NOTE: The data set WORK.CRIME has 50 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         * check pairwise scatter plot of crime type rates;
+60         proc sgscatter data=Crime;
+61         	matrix Murder--Auto_Theft;
+62         run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.34 seconds
+      
+
+63         * compute correlations;
+64         proc corr data=Crime;
+65         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         * obtain principal components analysis;
+67         proc princomp data=Crime;
+68            id State;
+69         run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=4.114960  Proportion=0.5879  Cumulative=0.5879
+NOTE:   Prin2: Eigenvalue=1.238722  Proportion=0.1770  Cumulative=0.7648
+NOTE:   Prin3: Eigenvalue=0.725817  Proportion=0.1037  Cumulative=0.8685
+NOTE:   Prin4: Eigenvalue=0.316432  Proportion=0.0452  Cumulative=0.9137
+NOTE:   Prin5: Eigenvalue=0.257974  Proportion=0.0369  Cumulative=0.9506
+NOTE:   Prin6: Eigenvalue=0.222039  Proportion=0.0317  Cumulative=0.9823
+NOTE:   Prin7: Eigenvalue=0.124056  Proportion=0.0177  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7
+NOTE:   Murder          0.300279   -0.629174    0.178245   -0.232114    0.538123    0.259117    0.267593
+NOTE:   Rape            0.431759   -0.169435   -0.244198    0.062216    0.188471   -0.773271   -0.296485
+NOTE:   Robbery         0.396875    0.042247    0.495861   -0.557989   -0.519977   -0.114385   -0.003903
+NOTE:   Assault         0.396652   -0.343528   -0.069510    0.629804   -0.506651    0.172363    0.191745
+NOTE:   Burglary        0.440157    0.203341   -0.209895   -0.057555    0.101033    0.535987   -0.648117
+NOTE:   Larceny         0.357360    0.402319   -0.539231   -0.234890    0.030099    0.039406    0.601690
+NOTE:   Auto_Theft      0.295177    0.502421    0.568384    0.419238    0.369753   -0.057298    0.147046
+NOTE: Number of Observations: 50
+NOTE: Analysis based on Correlation Matrix
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+70         * get visualizations of components;
+71         proc princomp data=Crime plots= score(ellipse ncomp=3);
+72            id State;
+73            ods select ScorePlot;
+74         run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=4.114960  Proportion=0.5879  Cumulative=0.5879
+NOTE:   Prin2: Eigenvalue=1.238722  Proportion=0.1770  Cumulative=0.7648
+NOTE:   Prin3: Eigenvalue=0.725817  Proportion=0.1037  Cumulative=0.8685
+NOTE:   Prin4: Eigenvalue=0.316432  Proportion=0.0452  Cumulative=0.9137
+NOTE:   Prin5: Eigenvalue=0.257974  Proportion=0.0369  Cumulative=0.9506
+NOTE:   Prin6: Eigenvalue=0.222039  Proportion=0.0317  Cumulative=0.9823
+NOTE:   Prin7: Eigenvalue=0.124056  Proportion=0.0177  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7
+NOTE:   Murder          0.300279   -0.629174    0.178245   -0.232114    0.538123    0.259117    0.267593
+NOTE:   Rape            0.431759   -0.169435   -0.244198    0.062216    0.188471   -0.773271   -0.296485
+NOTE:   Robbery         0.396875    0.042247    0.495861   -0.557989   -0.519977   -0.114385   -0.003903
+NOTE:   Assault         0.396652   -0.343528   -0.069510    0.629804   -0.506651    0.172363    0.191745
+NOTE:   Burglary        0.440157    0.203341   -0.209895   -0.057555    0.101033    0.535987   -0.648117
+NOTE:   Larceny         0.357360    0.402319   -0.539231   -0.234890    0.030099    0.039406    0.601690
+NOTE:   Auto_Theft      0.295177    0.502421    0.568384    0.419238    0.369753   -0.057298    0.147046
+NOTE: Number of Observations: 50
+NOTE: Analysis based on Correlation Matrix
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.41 seconds
+      cpu time            0.41 seconds
+      
+
+75         * start decathlon example;
+76         data decathlon;
+77           infile datalines;
+78           input name $ 1-13 run100 Ljump shot Hjump
+79         		run400 hurdle discus polevlt javelin run1500 dscore;
+80         datalines;
+115        ;
+116        run;
+
+NOTE: The data set WORK.DECATHLON has 34 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        proc print data=decathlon;
+118        run;
+
+NOTE: There were 34 observations read from the data set WORK.DECATHLON.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119        proc univariate data=decathlon;
+120         var dscore;
+121         id name;
+122         ods select Quantiles ExtremeObs;
+123        run;
+NOTE: There were 34 observations read from the data set WORK.DECATHLON.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124        proc sgplot data=decathlon;
+125          vbox dscore / datalabel=name;
+126        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+127        * remove extreme point and multiple variables where smaller is better by -1 so increasing is better for all variables;
+128        data decathlon;
+129          set decathlon;
+130          if dscore > 6000;
+131          run100=run100*-1;
+132          run400=run400*-1;
+133          hurdle=hurdle*-1;
+134          run1500=run1500*-1;
+135        run;
+
+NOTE: There were 34 observations read from the data set WORK.DECATHLON.
+NOTE: The data set WORK.DECATHLON has 33 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136        proc print data=decathlon;
+137        run;
+
+NOTE: There were 33 observations read from the data set WORK.DECATHLON.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+138        * perform principal components analysis on the individual event measurements;
+139        proc princomp data=decathlon out=pcout;
+140         var run100--run1500;
+141         id name;
+142        run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=3.418238  Proportion=0.3418  Cumulative=0.3418
+NOTE:   Prin2: Eigenvalue=2.606393  Proportion=0.2606  Cumulative=0.6025
+NOTE:   Prin3: Eigenvalue=0.943296  Proportion=0.0943  Cumulative=0.6968
+NOTE:   Prin4: Eigenvalue=0.878021  Proportion=0.0878  Cumulative=0.7846
+NOTE:   Prin5: Eigenvalue=0.556627  Proportion=0.0557  Cumulative=0.8403
+NOTE:   Prin6: Eigenvalue=0.491228  Proportion=0.0491  Cumulative=0.8894
+NOTE:   Prin7: Eigenvalue=0.430595  Proportion=0.0431  Cumulative=0.9324
+NOTE:   Prin8: Eigenvalue=0.306798  Proportion=0.0307  Cumulative=0.9631
+NOTE:   Prin9: Eigenvalue=0.266949  Proportion=0.0267  Cumulative=0.9898
+NOTE:   Prin10: Eigenvalue=0.101854  Proportion=0.0102  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7      Prin8      Prin9      Prin10
+NOTE:   run100          0.415882   -0.148808   -0.267472   -0.088332   -0.442314   -0.030712    0.254398    0.663713   -0.108395    0.109480
+NOTE:   Ljump           0.394051   -0.152082    0.168949    0.244250   -0.368914   -0.093782   -0.750534   -0.141264   -0.046139   -0.055804
+NOTE:   shot            0.269106    0.483537   -0.098533    0.107763    0.009755    0.230021    0.110664   -0.072506   -0.422476   -0.650737
+NOTE:   Hjump           0.212282    0.027898    0.854987   -0.387944    0.001876    0.074544    0.135124    0.155436    0.102065   -0.119412
+NOTE:   run400          0.355847   -0.352160   -0.189496    0.080575    0.146965    0.326929    0.141339   -0.146839    0.650762   -0.336814
+NOTE:   hurdle          0.433482   -0.069568   -0.126160   -0.382290   -0.088803   -0.210491    0.272530   -0.639004   -0.207239    0.259718
+NOTE:   discus          0.175792    0.503335   -0.046100   -0.025584   -0.019359    0.614912   -0.143973   -0.009400    0.167241    0.534503
+NOTE:   polevlt         0.384082    0.149582   -0.136872   -0.143965    0.716743   -0.347760   -0.273266    0.276873    0.017664    0.065896
+NOTE:   javelin         0.179944    0.371957    0.192328    0.600466   -0.095582   -0.437444    0.341910   -0.058519    0.306196    0.130932
+NOTE:   run1500         0.170143   -0.420965    0.222552    0.485642    0.339772    0.300324    0.186870    0.007310   -0.456882    0.243118
+NOTE: Number of Observations: 33
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.PCOUT has 33 observations and 22 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+143        proc print data=pcout;
+144        run;
+
+NOTE: There were 33 observations read from the data set WORK.PCOUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145        * rank based on descending score and add a posn variable to the data set that contains the ranking;
+146        proc rank data=pcout out=pcout descending;
+147         var dscore;
+148         ranks posn;
+149        run;
+
+NOTE: There were 33 observations read from the data set WORK.PCOUT.
+NOTE: The data set WORK.PCOUT has 33 observations and 23 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150        proc print data=pcout;
+151        run;
+
+NOTE: There were 33 observations read from the data set WORK.PCOUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+152        * use a scatter plot to visualize the ranks with respect to the first two principal components;
+153        proc sgplot data=pcout;
+154          scatter y=prin1 x=prin2 / markerchar=posn;
+155        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+156        * compare the relationship of decathlon score to each of these principal components;
+157        proc sgscatter data=pcout;
+158          compare y=dscore x=(prin1 prin2);
+159        run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+160        * compare correlation of the dscore variable with the first 2 principal components;
+161        proc corr data=pcout;
+162          var dscore prin1 prin2;
+163        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164        * look at the correlation of dscore with all principal components;
+165        proc corr data=pcout;
+166          var dscore prin1--prin10;
+167        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+168        * start pain data set;
+169        data pain (type = corr);
+170        	* modify file path to match your files;
+171        	infile datalines expandtabs missover;
+172        	input _type_ $  _name_ $   p1 - p9;
+173        datalines;
+184        ;
+185        run;
+
+NOTE: The data set WORK.PAIN has 10 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186        proc print data=pain;
+187        run;
+
+NOTE: There were 10 observations read from the data set WORK.PAIN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188        * get pca and interpret results-- note type option to princomp, though not needed;
+189        * note some results cannot be obtained when using corr or other special data types;
+190        proc princomp data=pain;
+191        	var p1--p9;
+192        run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=3.439207  Proportion=0.3821  Cumulative=0.3821
+NOTE:   Prin2: Eigenvalue=1.935617  Proportion=0.2151  Cumulative=0.5972
+NOTE:   Prin3: Eigenvalue=0.940694  Proportion=0.1045  Cumulative=0.7017
+NOTE:   Prin4: Eigenvalue=0.750647  Proportion=0.0834  Cumulative=0.7851
+NOTE:   Prin5: Eigenvalue=0.516972  Proportion=0.0574  Cumulative=0.8426
+NOTE:   Prin6: Eigenvalue=0.441107  Proportion=0.0490  Cumulative=0.8916
+NOTE:   Prin7: Eigenvalue=0.418492  Proportion=0.0465  Cumulative=0.9381
+NOTE:   Prin8: Eigenvalue=0.329950  Proportion=0.0367  Cumulative=0.9747
+NOTE:   Prin9: Eigenvalue=0.227314  Proportion=0.0253  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7      Prin8      Prin9
+NOTE:   p1              0.355682    0.269648   -0.420433   -0.030723    0.394390    0.495768   -0.112181    0.389091   -0.240348
+NOTE:   p2             -0.249888    0.392236   -0.397508    0.460143   -0.502076   -0.003107   -0.219059    0.186755    0.281085
+NOTE:   p3              0.373879    0.359944   -0.102594   -0.151223    0.041311   -0.040255   -0.395540   -0.712843    0.171279
+NOTE:   p4              0.379877    0.282929    0.151363   -0.131467   -0.624198    0.099387    0.409408   -0.019221   -0.409835
+NOTE:   p5             -0.225062    0.499341   -0.250684   -0.087858    0.351615   -0.393069    0.585622   -0.086371    0.029923
+NOTE:   p6             -0.312578    0.406519    0.417856    0.089949    0.131258   -0.176142   -0.430429    0.083900   -0.560161
+NOTE:   p7             -0.340198    0.312529    0.405957   -0.218528    0.022160    0.640560    0.133586   -0.050908    0.377876
+NOTE:   p8              0.404258    0.220951    0.334297   -0.211815    0.016755   -0.374319   -0.128973    0.521986    0.449040
+NOTE:   p9              0.315336    0.052338    0.343199    0.799213    0.243748    0.082135    0.229479   -0.125124    0.082585
+NOTE: Number of Observations: 123
+NOTE: Analysis based on Correlation Matrix
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+193        * brute force principal component regression example;
+194        * linear regression for dscore on first 2 principal components;
+195        proc reg data=pcout;
+196        	model dscore = prin1--prin2;
+197        run;
+198        * forward selection with all 10 pc's;
+199        proc reg data=pcout;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200        	model dscore = prin1--prin10/selection =forward sle=.05;
+201        run;
+202        * considering forward selected model;
+203        proc reg data=pcout;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204        	model dscore = prin1--prin6;
+205        run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

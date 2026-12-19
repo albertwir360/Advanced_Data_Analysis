@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_anova_two_way_ozkids",
+  "source_file": "[5]_Analysis_of_Variance_II/Chapter5Code.sas",
+  "source_blob_sha": "2d41e1ca813ce45a5743956059de22ad977e331f",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "ozkids.dat inlined as datalines in place of the empty infile path"
+}

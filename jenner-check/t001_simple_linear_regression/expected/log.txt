@@ -1,0 +1,112 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data drinking;
+4           input country $ 1-12 alcohol cirrhosis;
+5          cards;
+21         ;
+22         run;
+
+NOTE: The data set WORK.DRINKING has 15 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         * get a labeled scatter plot of the data;
+24         proc sgplot data=drinking;
+25         	scatter x=alcohol y=cirrhosis/ datalabel=country;
+26         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.11 seconds
+      
+
+27         *all data with intercept;
+28         proc reg data=drinking;
+29         	model cirrhosis=alcohol;
+30         	ods select ANOVA FitStatistics ParameterEstimates DiagnosticsPanel;
+31         run;
+32         /* obtain Cook distances to identify highly influential points and include them in an output data set;
+33            noprint option used to supress output of results
+34         */
+35         proc reg data=drinking noprint;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         	model cirrhosis = alcohol;
+37         	output out=diagnostics cookd= cd;
+38         run;
+39         * see the resulting data set;
+40         proc print data=diagnostics;
+NOTE: The data set WORK.DIAGNOSTICS has 15 observations and 4 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         run;
+
+NOTE: There were 15 observations read from the data set WORK.DIAGNOSTICS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         * look at points with Cook distance greater than 1;
+43         proc print data=diagnostics;
+44         	where cd > 1;
+45         run;
+
+NOTE: There were 1 observations read from the data set WORK.DIAGNOSTICS.
+      WHERE cd>1;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         * fit using output data set and removing influential point;
+47         proc reg data=diagnostics;
+48         	model cirrhosis = alcohol;
+49         	where cd < 1;
+50         run;
+51         *intercept w/o France using original data;
+52         proc reg data=drinking;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         	model cirrhosis = alcohol;
+54         	where country ne 'France';
+55         	ods select ANOVA FitStatistics ParameterEstimates DiagnosticsPanel;
+56         run;
+57         * no intercept;
+58         proc reg data=drinking;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         	model cirrhosis = alcohol/ noint;
+60         	ods select ANOVA FitStatistics ParameterEstimates DiagnosticsPanel;
+61         run;
+62         * no intercept and no France;
+63         proc reg data=drinking;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         	model cirrhosis = alcohol/ noint;
+65         	where country ne 'France';
+66         	ods select ANOVA FitStatistics ParameterEstimates DiagnosticsPanel;
+67         run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

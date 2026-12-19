@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cluster_analysis",
+  "source_file": "[11]_Cluster_Analysis/Cluster_Analysis.sas",
+  "source_blob_sha": "9d969f2dd24bbdd5e42920347f347ba3445f7016",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "sashelp.iris clustering plus the USAIR table (41 rows) inlined as datalines in place of the empty infile path"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_simple_linear_regression",
+  "source_file": "[6]_Simple_Linear_Regression/Simple_Linear_Regression.sas",
+  "source_blob_sha": "a8333e60a8ee40cc75557fcdf71535e8f5fa8f16",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "drinking data inline in the original; script unchanged"
+}

@@ -1,0 +1,355 @@
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     1
+
+                                     Obs    biofeed    drug    diet     bp    cell
+
+                                       1       P        X       N      170    XPN
+                                       2       P        X       N      175    XPN
+                                       3       P        X       N      165    XPN
+                                       4       P        X       N      180    XPN
+                                       5       P        X       N      160    XPN
+                                       6       P        X       N      158    XPN
+                                       7       P        X       Y      161    XPY
+                                       8       P        X       Y      173    XPY
+                                       9       P        X       Y      157    XPY
+                                      10       P        X       Y      152    XPY
+                                      11       P        X       Y      181    XPY
+                                      12       P        X       Y      190    XPY
+                                      13       P        Y       N      186    YPN
+                                      14       P        Y       N      194    YPN
+                                      15       P        Y       N      201    YPN
+                                      16       P        Y       N      215    YPN
+                                      17       P        Y       N      219    YPN
+                                      18       P        Y       N      209    YPN
+                                      19       P        Y       Y      164    YPY
+                                      20       P        Y       Y      166    YPY
+                                      21       P        Y       Y      159    YPY
+                                      22       P        Y       Y      182    YPY
+                                      23       P        Y       Y      187    YPY
+                                      24       P        Y       Y      174    YPY
+                                      25       P        Z       N      180    ZPN
+                                      26       P        Z       N      187    ZPN
+                                      27       P        Z       N      199    ZPN
+                                      28       P        Z       N      170    ZPN
+                                      29       P        Z       N      204    ZPN
+                                      30       P        Z       N      194    ZPN
+                                      31       P        Z       Y      162    ZPY
+                                      32       P        Z       Y      184    ZPY
+                                      33       P        Z       Y      183    ZPY
+                                      34       P        Z       Y      156    ZPY
+                                      35       P        Z       Y      180    ZPY
+                                      36       P        Z       Y      173    ZPY
+                                      37       A        X       N      173    XAN
+                                      38       A        X       N      194    XAN
+                                      39       A        X       N      197    XAN
+                                      40       A        X       N      190    XAN
+                                      41       A        X       N      176    XAN
+                                      42       A        X       N      198    XAN
+                                      43       A        X       Y      164    XAY
+                                      44       A        X       Y      190    XAY
+                                      45       A        X       Y      169    XAY
+                                      46       A        X       Y      164    XAY
+                                      47       A        X       Y      176    XAY
+                                      48       A        X       Y      175    XAY
+                                      49       A        Y       N      189    YAN
+                                      50       A        Y       N      194    YAN
+                                      51       A        Y       N      217    YAN
+                                      52       A        Y       N      206    YAN
+                                      53       A        Y       N      199    YAN
+                                      54       A        Y       N      195    YAN
+                                      55       A        Y       Y      171    YAY
+                                      56       A        Y       Y      173    YAY
+                                      57       A        Y       Y      196    YAY
+                                      58       A        Y       Y      199    YAY
+                                      59       A        Y       Y      180    YAY
+                                      60       A        Y       Y      203    YAY
+                                      61       A        Z       N      202    ZAN
+                                      62       A        Z       N      228    ZAN
+                                      63       A        Z       N      190    ZAN
+                                      64       A        Z       N      206    ZAN
+                                      65       A        Z       N      224    ZAN
+                                      66       A        Z       N      204    ZAN
+                                      67       A        Z       Y      205    ZAY
+                                      68       A        Z       Y      199    ZAY
+                                      69       A        Z       Y      170    ZAY
+                                      70       A        Z       Y      160    ZAY
+                                      71       A        Z       Y      179    ZAY
+                                      72       A        Z       Y      179    ZAY
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     2
+
+                         ---------------------------------------------------------------------
+                         |                            |                  bp                  |
+                         |                            |--------------------------------------|
+                         |                            |    Mean    |    Std     |     N      |
+                         |----------------------------+------------+------------+------------|
+                         |drug                        |            |            |            |
+                         |----------------------------|            |            |            |
+                         |X                           |      174.50|       13.32|       24.00|
+                         |----------------------------+------------+------------+------------|
+                         |Y                           |      190.75|       17.01|       24.00|
+                         |----------------------------+------------+------------+------------|
+                         |Z                           |      188.25|       18.87|       24.00|
+                         ---------------------------------------------------------------------
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     3
+
+                         ---------------------------------------------------------------------
+                         |                            |                  bp                  |
+                         |                            |--------------------------------------|
+                         |                            |    Mean    |    Std     |     N      |
+                         |----------------------------+------------+------------+------------|
+                         |drug    |diet     |biofeed  |            |            |            |
+                         |--------+---------+---------|            |            |            |
+                         |X       |N        |A        |      188.00|       10.86|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      168.00|        8.60|        6.00|
+                         |        |---------+---------+------------+------------+------------|
+                         |        |Y        |A        |      173.00|        9.80|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      169.00|       14.82|        6.00|
+                         |--------+---------+---------+------------+------------+------------|
+                         |Y       |N        |A        |      200.00|       10.08|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      204.00|       12.68|        6.00|
+                         |        |---------+---------+------------+------------+------------|
+                         |        |Y        |A        |      187.00|       14.01|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      172.00|       10.94|        6.00|
+                         |--------+---------+---------+------------+------------+------------|
+                         |Z       |N        |A        |      209.00|       14.35|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      189.00|       12.62|        6.00|
+                         |        |---------+---------+------------+------------+------------|
+                         |        |Y        |A        |      182.00|       17.11|        6.00|
+                         |        |         |---------+------------+------------+------------|
+                         |        |         |P        |      173.00|       11.66|        6.00|
+                         ---------------------------------------------------------------------
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     4
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              drug             3  X Y Z   
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    drug                     2       3675.0000       1837.5000       6.70     0.0022
+                    Error                   69      18919.0000        274.1884
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.1627  Root MSE: 16.5586  Mean: 184.5000
+
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     5
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              drug             3  X Y Z   
+                                              diet             2  N Y     
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    drug                     2       3675.0000       1837.5000       9.11     0.0003
+                    diet                     1       5202.0000       5202.0000      25.79     <.0001
+                    Error                   68      13717.0000        201.7206
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.3929  Root MSE: 14.2028  Mean: 184.5000
+
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     6
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                      
+
+                          Class       Levels  Values                                         
+                          --------  --------  -----------------------------------------------
+                          cell            12  XAN XAY XPN XPY YAN YAY YPN YPY ZAN ZAY ZPN ZPY
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    cell                    11      13194.0000       1199.4545       7.66     <.0001
+                    Error                   60       9400.0000        156.6667
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.5840  Root MSE: 12.5167  Mean: 184.5000
+
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     7
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              drug             3  X Y Z   
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    drug                     2       3675.0000       1837.5000       6.70     0.0022
+                    Error                   69      18919.0000        274.1884
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.1627  Root MSE: 16.5586  Mean: 184.5000
+
+
+                                      Tukey's Studentized Range (HSD) Test for bp
+
+                               Alpha                                          0.05
+                               Error Degrees of Freedom                       69
+                               Error Mean Square                              274.188406
+                               Critical Value of Studentized Range            3.38748
+                               Minimum Significant Difference                 11.4497
+
+                            Comparisons significant at the 0.05 level are indicated by ***.
+
+                                                  Difference
+                                     drug            Between     Simultaneous 95%
+                                     Comparison        Means     Confidence Limits
+
+                                 Y - Z            2.5000      -8.9497      13.9497
+                                 Y - X           16.2500       4.8003      27.6997  ***
+                                 Z - Y           -2.5000     -13.9497       8.9497
+                                 Z - X           13.7500       2.3003      25.1997  ***
+                                 X - Y          -16.2500     -27.6997      -4.8003  ***
+                                 X - Z          -13.7500     -25.1997      -2.3003  ***
+
+
+                                      Levene's Test for Homogeneity of bp Variance
+                                      ANOVA of Squared Deviations from Group Means
+
+                     Source               DF   Sum of Squares      Mean Square   F Value     Pr > F
+                     ------------------------------------------------------------------------------
+                     drug                  2      358809.0903      179404.5451      1.77     0.1781
+                     Error                69     6996318.5833      101395.9215
+
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     8
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              drug             3  X Y Z   
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    drug                     2       3675.0000       1837.5000       6.70     0.0022
+                    Error                   69      18919.0000        274.1884
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.1627  Root MSE: 16.5586  Mean: 184.5000
+
+
+                                      Tukey's Studentized Range (HSD) Test for bp
+
+                               Alpha                                          0.05
+                               Error Degrees of Freedom                       69
+                               Error Mean Square                              274.188406
+                               Critical Value of Studentized Range            3.38748
+                               Minimum Significant Difference                 11.4497
+
+                            Comparisons significant at the 0.05 level are indicated by ***.
+
+                                                  Difference
+                                     drug            Between     Simultaneous 95%
+                                     Comparison        Means     Confidence Limits
+
+                                 Y - Z            2.5000      -8.9497      13.9497
+                                 Y - X           16.2500       4.8003      27.6997  ***
+                                 Z - Y           -2.5000     -13.9497       8.9497
+                                 Z - X           13.7500       2.3003      25.1997  ***
+                                 X - Y          -16.2500     -27.6997      -4.8003  ***
+                                 X - Z          -13.7500     -25.1997      -2.3003  ***
+
+
+                                      Levene's Test for Homogeneity of bp Variance
+                                      ANOVA of Squared Deviations from Group Means
+
+                     Source               DF   Sum of Squares      Mean Square   F Value     Pr > F
+                     ------------------------------------------------------------------------------
+                     drug                  2      358809.0903      179404.5451      1.77     0.1781
+                     Error                69     6996318.5833      101395.9215
+
+
+                                                  Welch's ANOVA for bp
+
+                                  Source                     DF    F Value     Pr > F
+                                  --------------------------------------------------
+                                  drug                   2.0000       8.15     0.0010
+                                  Error                 44.9556
+
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     9
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              drug             3  X Y Z   
+                                              diet             2  N Y     
+                                              biofeed          2  A P     
+
+                                         Number of Observations Read        72
+                                         Number of Observations Used        72
+
+                                                 Dependent Variable: bp
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    drug                     2       3675.0000       1837.5000      10.55     0.0001
+                    diet                     1       5202.0000       5202.0000      29.87     <.0001
+                    biofeed                  1       2048.0000       2048.0000      11.76     0.0010
+                    Error                   67      11669.0000        174.1642
+                    Corrected Total         71      22594.0000
+
+                                  R-Square: 0.4835  Root MSE: 13.1971  Mean: 184.5000
+
+

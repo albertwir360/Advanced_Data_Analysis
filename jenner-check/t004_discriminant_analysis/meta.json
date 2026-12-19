@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_discriminant_analysis",
+  "source_file": "[12]_Discriminant_Analysis/Discriminant_Analysis.sas",
+  "source_blob_sha": "2bd8b193f790f9f371537bf267425925bd7056b8",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "TIBETAN.DAT inlined as datalines in place of the empty infile path; iris parts use sashelp.iris"
+}
