@@ -1,0 +1,316 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          proc print data=sashelp.iris;
+4          run;
+
+NOTE: There were 100 observations read from the data set SASHELP.IRIS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          * use complete linkage and show last 15 merges;
+6          proc cluster data=sashelp.iris method=complete outtree=iriscomplete print=15;
+7             var petal: sepal:;
+8             copy species;
+9             ods select ClusterHistory Dendrogram;
+10         run;
+NOTE: PROC CLUSTER: 4 variables clustered using Complete method
+NOTE: The data set WORK.IRISCOMPLETE has 199 observations and 15 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.23 seconds
+      
+
+11         * try 3 clusters because we know there are 3 species;
+12         proc tree data=iriscomplete noprint ncl=3 out=out;
+13            copy petal: sepal: species;
+14         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         proc print data=out;
+16         run;
+
+NOTE: There were 100 observations read from the data set WORK.OUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         * cross-tabulation to see how well clusters match up with species;
+18         proc freq data=out;
+19           tables cluster*species/ nopercent norow nocol;
+20         run;
+NOTE: There were 100 observations read from the data set WORK.OUT.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+21         * use single linkage and show last 15 merges;
+22         proc cluster data=sashelp.iris method=single outtree=irissingle print=15;
+23            var petal: sepal:;
+24            copy species;
+25            ods select ClusterHistory Dendrogram;
+26         run;
+NOTE: PROC CLUSTER: 4 variables clustered using Single method
+NOTE: The data set WORK.IRISSINGLE has 199 observations and 15 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.21 seconds
+      
+
+27         proc tree data=irissingle noprint ncl=3 out=outs;
+28            copy petal: sepal: species;
+29         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         proc print data=outs;
+31         run;
+
+NOTE: There were 100 observations read from the data set WORK.OUTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         proc freq data=outs;
+33           tables cluster*species/ nopercent norow nocol;
+34         run;
+NOTE: There were 100 observations read from the data set WORK.OUTS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         * use average linkage and show last 15 merges;
+36         proc cluster data=sashelp.iris method=average outtree=irisaverage print=15;
+37            var petal: sepal:;
+38            copy species;
+39            ods select ClusterHistory Dendrogram;
+40         run;
+NOTE: PROC CLUSTER: 4 variables clustered using Average method
+NOTE: The data set WORK.IRISAVERAGE has 199 observations and 15 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.19 seconds
+      
+
+41         proc tree data=irisaverage noprint ncl=3 out=outa;
+42            copy petal: sepal: species;
+43         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         proc print data=outa;
+45         run;
+
+NOTE: There were 100 observations read from the data set WORK.OUTA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         proc freq data=outa;
+47           tables cluster*species/ nopercent norow nocol;
+48         run;
+NOTE: There were 100 observations read from the data set WORK.OUTA.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49         * get ccc and pseudo t^2 and F stats and diagnostic plots for average linkage case;
+50         proc cluster data=sashelp.iris method=average ccc pseudo print=15 plots=all;
+51         	var petal: sepal:;
+52            	copy species;
+53         	ods select ClusterHistory Dendrogram CccPsfAndPsTSqPlot;
+54         run;
+NOTE: PROC CLUSTER: 4 variables clustered using Average method
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.35 seconds
+      
+
+55         * U.S. air quality data set;
+56         data usair;
+57           infile datalines expandtabs;
+58           input city $16. so2 temperature factories population windspeed rain rainydays;
+59         datalines;
+101        ;
+102        run;
+
+NOTE: The data set WORK.USAIR has 41 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103        proc print data=usair;
+104        run;
+
+NOTE: There were 41 observations read from the data set WORK.USAIR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105        * use univariate analysis to identify extreme observations;
+106        proc univariate data=usair;
+107          var temperature--rainydays;
+108          id city;
+109          ods select ExtremeObs;
+110        run;
+NOTE: There were 41 observations read from the data set WORK.USAIR.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        *remove Chicago and Phoenix which are deemed extreme on several variables;
+112        data usair2;
+113          set usair;
+114          if city not in('Chicago','Phoenix');
+115        run;
+
+NOTE: There were 41 observations read from the data set WORK.USAIR.
+NOTE: The data set WORK.USAIR2 has 39 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+116        * variables are on very different scales, so standardize measurements;
+117        * use complete linkage and obtain ccc values for number of clusters;
+118        proc cluster data=usair2 method=complete ccc std outtree=complete;
+119          var temperature--rainydays;
+120          id city;
+121          copy so2;
+122          ods select ClusterHistory Dendrogram CubicClusCritPlot;
+123        run;
+NOTE: PROC CLUSTER: 6 variables clustered using Complete method
+NOTE: The data set WORK.COMPLETE has 77 observations and 18 variables.
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.23 seconds
+      
+
+124        * number of clusters is not obvious from ccc diagnostics,
+125          but we choose 4 to continue on with analysis as an illustrative example;
+126        * obtain the 4 clusters for analysis and retain original variables for later analyses;
+127        proc tree data=complete out=clusters n=4 noprint;
+128          copy city so2 temperature--rainydays;
+129        run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+130        * sort by cluster so we can do analysis by cluster;
+131        proc sort data=clusters;
+132         by cluster;
+133        run;
+NOTE: There were 39 observations read from the data set WORK.CLUSTERS.
+NOTE: The data set WORK.CLUSTERS has 39 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+134        proc print data=clusters;
+135        run;
+
+NOTE: There were 39 observations read from the data set WORK.CLUSTERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+136        * do means analysis on variables by cluster;
+137        proc means data=clusters;
+138         var temperature--rainydays;
+139         by cluster;
+140        run;
+NOTE: There were 39 observations read from the data set WORK.CLUSTERS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141        * perform principal components analysis on cluster data to extract 2 most prominent features;
+142        proc princomp data=clusters n=2 out=pcout;
+143          var temperature--rainydays;
+144        run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=2.092487  Proportion=0.3487  Cumulative=0.3487
+NOTE:   Prin2: Eigenvalue=1.640841  Proportion=0.2735  Cumulative=0.6222
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2
+NOTE:   temperature    -0.300792    0.547925
+NOTE:   factories       0.618974    0.270648
+NOTE:   population      0.575705    0.348852
+NOTE:   windspeed       0.368719   -0.193160
+NOTE:   rain           -0.225846    0.658632
+NOTE:   rainydays       0.089433    0.183640
+NOTE: Number of Observations: 39
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.PCOUT has 39 observations and 13 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+145        * visualize the data points in the first two principal
+146          coordinates and see where the clustered values are in this space;
+147        proc sgplot data=pcout;
+148          scatter y=prin1 x=prin2 / markerchar=cluster;
+149        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+150        * visualize the distribution of SO2 values by cluster;
+151        proc sgplot data=clusters;
+152          vbox so2 / category=cluster;
+153        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+154        * perform an analysis of variance on the SO2 levels as a function of cluster;
+155        proc anova data=clusters;
+156          class cluster;
+157          model so2=cluster;
+158          means cluster/ hovtest cldiff tukey;
+159          ods select OverallANOVA CLDiffs HOVFTest;
+160        run;
+161        * nonparametric tests to avoid normality assumption;
+162        * use the Dwass, Steel, Critchlow-Fligner multiple comparison procedure for multiple comparisons in nonparametric 1-way ANOVA;
+163        proc npar1way data=clusters wilcoxon DSCF;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.38 seconds
+      
+
+164        	class cluster;
+165          	var so2;
+166        run;
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167

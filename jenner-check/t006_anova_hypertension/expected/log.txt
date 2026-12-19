@@ -1,0 +1,128 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* the hypertension data set */
+4          data hyper;
+5            * modify path to point to your files;
+6            infile datalines;
+7            input n1-n12;
+8            if _n_<4 then biofeed='P';
+9                     else biofeed='A';
+10           if _n_ in(1,4) then drug='X';
+11           if _n_ in(2,5) then drug='Y';
+12           if _n_ in(3,6) then drug='Z';
+13           array nall {12} n1-n12;
+14           do i=1 to 12;
+15               if i>6 then diet='Y';
+16                          else diet='N';
+17                   bp=nall{i};
+18                   cell=drug||biofeed||diet;
+19                   output;
+20           end;
+21           drop i n1-n12;
+22         datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.HYPER has 72 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         proc print data=hyper;
+32         run;
+
+NOTE: There were 72 observations read from the data set WORK.HYPER.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         /* tabulation of blood pressure means, standard deviations and counts by drug */
+34         proc tabulate data=hyper;
+35           class drug;
+36           var bp;
+37           table drug,
+38                 bp*(mean std n);
+39         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         /* cross-tabulation by drug, diet, and biofeedback */
+41         proc tabulate data=hyper;
+42           class  drug diet biofeed;
+43           var bp;
+44           table drug*diet*biofeed,
+45                 bp*(mean std n);
+46         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         /* one-way ANOVA with only drug main effect */
+48         proc anova data=hyper;
+49           class drug;
+50           model bp = drug;
+51         run;
+52         /* two-way main effects ANOVA with drug and diet effects */
+53         proc anova data=hyper;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54           class drug diet;
+55           model bp = drug diet;
+56         run;
+57         /* one-way main effects ANOVA with cell main effect */
+58         proc anova data=hyper;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59           class cell;
+60           model bp = cell;
+61         run;
+62         /* test equal variance and check for significant differences of
+63           group means using Tukey's comparison */
+64         proc anova data=hyper;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65           class drug;
+66           model bp = drug;
+67           means drug /hovtest tukey cldiff;
+68         run;
+69         /* add Welch adjustment as an example */
+70         proc anova data=hyper;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.19 seconds
+      
+
+71           class drug;
+72           model bp = drug;
+73           means drug /hovtest tukey cldiff welch;
+74         run;
+75         /* three-way main effects model */
+76         proc anova data=hyper;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.19 seconds
+      
+
+77           class drug diet biofeed;
+78           model bp = drug diet biofeed;
+79         run;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

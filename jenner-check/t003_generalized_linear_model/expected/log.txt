@@ -1,0 +1,291 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data uscrime;
+4          	infile datalines expandtabs;
+5              input R Age S Ed Ex0 Ex1 LF M N NW U1 U2 W X;
+6          datalines;
+54         ;
+55         run;
+
+NOTE: The data set WORK.USCRIME has 47 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         proc reg data=uscrime;
+57         	model R = ex0 x ed age u2/ ss1 ss2;
+58         	ods select ParameterEstimates ANOVA;
+59         run;
+60         * ss2 in proc reg is the same as ss3 in proc glm;
+61         proc glm data=uscrime;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         	model R = ex0 x ed age u2/ ss1 ss3;
+63         	ods select ParameterEstimates ModelANOVA;
+64         run;
+65         proc genmod data=uscrime;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+66         	* normal and identity are defaults for dist and link when response is
+67         	  not given as events/trials, so there is no need to set those options
+68         	  here but we could set like in the textbook;
+69         	model R = ex0 x ed age u2/ type1 type3;
+70         	ods select ModelInfo ParameterEstimates ModelFit Type1 Type3;
+71         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72         data ghq;
+73           infile datalines expandtabs;
+74           input ghq sex $ cases noncases;
+75           total=cases+noncases;
+76         datalines;
+99         ;
+100        run;
+
+NOTE: The data set WORK.GHQ has 22 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        proc logistic data=ghq;
+102           	class sex / param=ref;
+103           	model cases/total=ghq sex;
+104           	ods select ModelInfo ClassLevelInfo ParameterEstimates Type3;
+105        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106        proc genmod data=ghq;
+107           	class sex ;
+108           	model cases/total=ghq sex/ type3;
+109           	ods select ModelInfo ParameterEstimates ModelFit Type3;
+110        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        data ozkids;
+112        	infile datalines dlm=' ,' expandtabs missover;
+113            input cell origin $ sex $ grade $ type $ days @;
+114                do until (days=.);
+115                  output;
+116                  input days @;
+117                end;
+118        datalines;
+151        ;
+152        run;
+
+NOTE: The data set WORK.OZKIDS has 154 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153        proc print data=ozkids;
+154        run;
+
+NOTE: There were 100 observations read from the data set WORK.OZKIDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+155        * Poisson log-linear model;
+156        proc genmod data=ozkids;
+157          class origin sex grade type;
+158          model days=origin sex grade type / dist=poisson
+159        		link=log type1 type3;
+160          ods select ModelInfo ModelFit ParameterEstimates Type1 Type3;
+161        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162        * overdispersed Poisson log-linear model;
+163        proc genmod data=ozkids;
+164          class origin sex grade type;
+165          model days=origin sex grade type / dist=poisson
+166        		link=log type1 type3 scale=deviance;
+167          ods select ModelInfo ModelFit ParameterEstimates Type1 Type3;
+168        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+169        * attempt textbook strategy of fitting a more complex model with interactions (up to order 2)
+170        to get a better scale parameter estimation, and refit model with scale fixed;
+171        proc genmod data=ozkids;
+172          class origin sex grade type;
+173          model days=origin|sex|grade|type@2/ dist=poisson
+174        		link=log type1 type3 scale=deviance;
+175        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+176        * Estimated deviance is phi=10.1712 with square root of 3.182.
+177        This value will be used in the scale option fitting main effects only;
+178        proc genmod data=ozkids;
+179          class origin sex grade type;
+180          model days=origin sex grade type/ dist=poisson
+181        		link=log type1 type3 scale=3.182;
+182        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183        * previous ANOVA model for comparison;
+184        proc glm data=ozkids;
+185        	class origin sex grade type;
+186        	model days = origin sex grade type/ ss3 ss1;
+187        	ods select OverallANOVA FitStatistics ModelANOVA;
+188        run;
+189        * FAP data set;
+190        data fap;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+191          infile datalines;
+192          input male treat base_n age resp_n;
+193        datalines;
+216        ;
+217        run;
+
+NOTE: The data set WORK.FAP has 22 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+218        proc print data=fap;
+219        run;
+
+NOTE: There were 22 observations read from the data set WORK.FAP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+220        * gamma model;
+221        proc genmod data=fap;
+222        	model resp_n=male treat base_n age / dist=gamma
+223        		link=log type1 type3;
+224        	output out=gammares pred=presp_n stdreschi=presids
+225        		stdresdev= dresids;
+226        	ods select ModelInfo ClassLevels ModelFit ParameterEstimates Type1 Type3;
+227        run;
+NOTE: Algorithm converged.
+NOTE: The data set WORK.GAMMARES has 22 observations and 8 variables.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+228        * overdispersed Poisson model;
+229        proc genmod data=fap;
+230        	model resp_n=male treat base_n age / dist=p
+231        		link=log type1 type3 scale=d;
+232        	output out = poisres pred = presp_n stdreschi = presids
+233        			stdresdev=dresids;
+234        	ods select ModelInfo ModelFit ParameterEstimates Type1 Type3;
+235        run;
+NOTE: Algorithm converged.
+NOTE: The data set WORK.POISRES has 22 observations and 8 variables.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+236        * plot standardized Pearson and deviance residuals vs. predicted values for both models;
+237        proc sgscatter data=gammares;
+238        	compare y= (presids dresids) x=presp_n;
+239        	where presp_n<100;
+240        run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+
+241        proc sgscatter data=poisres;
+242        	compare y= (presids dresids) x=presp_n;
+243        	where presp_n<100;
+244        run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+245        * getting plots of standardized Pearson and deviance residuals for both model
+246          and just displaying the model info and plots;
+247        proc genmod data=fap plots=(stdreschi stdresdev);
+248        	model resp_n=male treat base_n age / dist=gamma
+249        		link=log type1 type3;
+250        	ods select ModelInfo DiagnosticPlot;
+251        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+252        proc genmod data=fap plots=(stdreschi stdresdev);
+253        	model resp_n=male treat base_n age / dist=poisson
+254        		link=log scale=d type1 type3;
+255        	ods select ModelInfo DiagnosticPlot;
+256        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+257        /*
+258        Previous was done in multiple parts to introduce different results/features in class,
+259        we can combine code and get the plots, output data sets and additional results with
+260        one call to genmod for each model, as in the following:
+261
+262        proc genmod data=fap plots=(stdreschi stdresdev);
+263        	model resp_n=male treat base_n age / dist=gamma
+264        		link=log type1 type3;
+265        	output out=gammares pred=presp_n stdreschi=presids
+266        		stdresdev=dresids;
+267        	ods select ModelInfo ModelFit ParameterEstimates
+268        			Type1 Type3 DiagnosticPlot;
+269        run;
+270        proc genmod data=fap plots=(stdreschi stdresdev);
+271        	model resp_n=male treat base_n age / dist=poisson
+272        		link=log scale=d type1 type3;
+273        	output out = poisres pred = presp_n stdreschi = presids
+274        		stdresdev=dresids;
+275        	ods select ModelInfo ModelFit ParameterEstimates
+276        		Type1 Type3 DiagnosticPlot;
+277        run;
+278
+279        */

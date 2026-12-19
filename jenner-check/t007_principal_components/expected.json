@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T12:44:30.730361Z",
+  "_captured_run_id": "r_1713c21ab20c4d6393c468c5a570d5a9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CRIME has 50 observations and 8 variables.",
+    "NOTE: The data set WORK.DECATHLON has 34 observations and 12 variables.",
+    "NOTE: There were 34 observations read from the data set WORK.DECATHLON.",
+    "NOTE: The data set WORK.DECATHLON has 33 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

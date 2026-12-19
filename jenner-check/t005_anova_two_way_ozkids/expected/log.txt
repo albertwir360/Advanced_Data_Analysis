@@ -1,0 +1,184 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          options nodate nonumber;
+5          title;
+6          ods rtf file='' nogtitle startpage=no;
+7
+8          ods noproctitle;
+9          /* create the data set */
+10         data ozkids;
+11         	* modify path to point to your files;
+12         	infile datalines dlm=' ,' expandtabs missover;
+13             input cell origin $ sex $ grade $ type $ days @;
+14         	do until (days=.);
+15         	  output;
+16         	  input days @;
+17         	end;
+18         	input;
+19         datalines;
+52         ;
+53         run;
+
+NOTE: The data set WORK.OZKIDS has 154 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54         /* see data */
+55         proc print data=ozkids;
+56         run;
+
+NOTE: There were 100 observations read from the data set WORK.OZKIDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         /* get cell means and counts for days absent */
+58         proc tabulate data=ozkids;
+59         	class cell;
+60         	var days;
+61         	table cell,
+62         		days*(mean n);
+63         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         /* four-way cross-tabulation */
+65         proc tabulate data=ozkids;
+66         	class origin sex grade type;
+67         	var days;
+68         	table origin*sex*grade*type,
+69         		days*(mean n);
+70         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71         /* fit the two-way main effects model with origin and grade */
+72         proc glm data=ozkids;
+73         	class origin grade;
+74         	model days = origin grade;
+75         run;
+76         /* switch the order of terms */
+77         proc glm data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78         	class grade origin;
+79         	model days = grade origin;
+80         	ods select IntPlot;
+81         run;
+82         /* add the interaction term */
+83         proc glm data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         	class origin grade;
+85         	model days = origin|grade;
+86         run;
+87         /* switch ordering of main effects */
+88         proc glm data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89         	class grade origin;
+90         	model days = grade|origin;
+91         	ods select IntPlot;
+92         run;
+93         /* four-way main effects getting only Type III SS and the resulting ANOVA tables and fit statistics */
+94         proc glm data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95         	class origin sex grade type;
+96         	model days = origin sex grade type/ ss3;
+97         	ods select OverallANOVA FitStatistics ModelANOVA;
+98         run;
+99         /* get all the one-way results */
+100        proc anova data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        	class origin;
+102        	model days = origin;
+103        	ods select OverallANOVA FitStatistics ModelANOVA;
+104        run;
+105        proc anova data=ozkids;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106        	class sex;
+107        	model days = sex;
+108        	ods select OverallANOVA FitStatistics ModelANOVA;
+109        run;
+110        proc anova data=ozkids;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        	class grade;
+112        	model days = grade;
+113        	ods select OverallANOVA FitStatistics ModelANOVA;
+114        run;
+115        proc anova data=ozkids;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116        	class type;
+117        	model days = type;
+118        	ods select OverallANOVA FitStatistics ModelANOVA;
+119        run;
+120        /* best main effects and all interactions between them;
+121           get Tukey tests for least squares means and main effect means */
+122        /* add plots=diagnostics to also obtain model diagnostics*/
+123        proc glm data=ozkids plots=diagnostics;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124        	class origin grade;
+125        	model days= origin|grade;
+126        	lsmeans origin|grade/pdiff=all cl;
+127        	ods select OverallANOVA ModelANOVA LSMeans LSMeanDiffCL DiagnosticsPanel;
+128        run;
+129        /* consider model with all categorical variables and interactions and get the type I and type III sums of squares */
+130        proc glm data=ozkids;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.88 seconds
+      cpu time            0.88 seconds
+      
+
+131        	class origin sex grade type;
+132        	model days=origin|grade|sex|type/ ss1 ss3;
+133        	ods select OverallANOVA ModelANOVA;
+134        run;
+135        ods rtf close;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: ODS RTF: wrote report to /tmp/work/r_e56494f400354f95945edd369317bc82/work/51dc5eee-d7e0-48ce-b296-8f9f87211093/.parquet.

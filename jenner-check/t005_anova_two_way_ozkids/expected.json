@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T12:44:25.147574Z",
+  "_captured_run_id": "r_e56494f400354f95945edd369317bc82",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.OZKIDS has 154 observations and 6 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.OZKIDS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,168 @@
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: cirrhosis                                              
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  1680.18013  1680.18013     96.61    <.0001
+                         Error                  13   226.07987    17.39076                    
+                         Corrected Total        14  1906.26000                                
+
+                               Root MSE             4.17022    R-Square            0.8814
+                               Dependent Mean      11.70000    Adj R-Sq            0.8723
+                               Coeff Var           35.64293
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -5.99575   2.09775     -2.86    0.0134
+                              alcohol           1    1.97792   0.20123      9.83    <.0001
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     2
+
+                                 Obs    country        alcohol    cirrhosis         cd
+
+                                   1    France           24.7        46.1      1.54037
+                                   2    Italy            15.2        23.6      0.00140
+                                   3    W.Germany        12.3        23.7      0.09345
+                                   4    Austria          10.9         7.0      0.18639
+                                   5    Belgium          10.8        12.3      0.02356
+                                   6    USA               9.9        14.2      0.00086
+                                   7    Canada            8.3         7.4      0.02042
+                                   8    E&W               7.2         3.0      0.06802
+                                   9    Sweden            6.6         7.2      0.00005
+                                  10    Japan             5.8        10.6      0.08173
+                                  11    Netherlands       5.7         3.7      0.00791
+                                  12    Ireland           5.6         3.4      0.00915
+                                  13    Norway            4.2         4.3      0.01745
+                                  14    Finland           3.9         3.6      0.01679
+                                  15    Israel            3.1         5.4      0.15988
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     3
+
+                                   Obs    country    alcohol    cirrhosis         cd
+
+                                    1     France       24.7        46.1      1.54037
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: cirrhosis                                              
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  441.84624  441.84624     26.98    0.0002
+                          Error                  12  196.52804   16.37734                    
+                          Corrected Total        13  638.37429                               
+
+                               Root MSE             4.04689    R-Square            0.6921
+                               Dependent Mean       9.24286    Adj R-Sq            0.6665
+                               Coeff Var           43.78400
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -3.61154   2.70081     -1.34    0.2060
+                              alcohol           1    1.64348   0.31641      5.19    0.0002
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: cirrhosis                                              
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  441.84624  441.84624     26.98    0.0002
+                          Error                  12  196.52804   16.37734                    
+                          Corrected Total        13  638.37429                               
+
+                               Root MSE             4.04689    R-Square            0.6921
+                               Dependent Mean       9.24286    Adj R-Sq            0.6665
+                               Coeff Var           43.78400
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -3.61154   2.70081     -1.34    0.2060
+                              alcohol           1    1.64348   0.31641      5.19    0.0002
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: cirrhosis                                              
+
+                                                 Analysis of Variance                          
+
+                                                       Sum of       Mean
+                        Source                   DF     Squares      Square   F Value    Pr > F
+                        -----------------  --------  ----------  ----------  --------  --------
+                        Model                     1  3591.46109  3591.46109    136.58    <.0001
+                        Error                    14   368.14891    26.29635                    
+                        Uncorrected Total        15  3959.61000                                
+
+                               Root MSE             5.12800    R-Square            0.9070
+                               Dependent Mean      11.70000    Adj R-Sq            0.9004
+                               Coeff Var           43.82903
+
+                                                  Parameter Estimates                    
+
+                                                  Parameter  Standard                    
+                              Variable        DF   Estimate     Error   t Value  Pr > |t|
+                              --------  --------  ---------  --------  --------  --------
+                              alcohol          1    1.48431   0.12701     11.69    <.0001
+
+
+                                                   The Jenner System             12:44 Saturday, December 19, 2026     7
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: cirrhosis                                              
+
+                                                 Analysis of Variance                          
+
+                                                       Sum of       Mean
+                        Source                   DF     Squares      Square   F Value    Pr > F
+                        -----------------  --------  ----------  ----------  --------  --------
+                        Model                     1  1608.58728  1608.58728     92.61    <.0001
+                        Error                    13   225.81272    17.37021                    
+                        Uncorrected Total        14  1834.40000                                
+
+                               Root MSE             4.16776    R-Square            0.8769
+                               Dependent Mean       9.24286    Adj R-Sq            0.8674
+                               Coeff Var           45.09167
+
+                                                  Parameter Estimates                    
+
+                                                  Parameter  Standard                    
+                              Variable        DF   Estimate     Error   t Value  Pr > |t|
+                              --------  --------  ---------  --------  --------  --------
+                              alcohol          1    1.25579   0.13050      9.62    <.0001
+

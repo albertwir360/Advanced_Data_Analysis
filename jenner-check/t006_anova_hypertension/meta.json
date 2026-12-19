@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_anova_hypertension",
+  "source_file": "[4]_Analysis_of_Variance_I/Analysis_of_Variance_I.sas",
+  "source_blob_sha": "1c42c7f7adccfcca284936ea373bf39db8ae8c27",
+  "source_commit": "2e5ede1ebc7ead17f34a0353b336ac8bbad75700",
+  "notes": "hypertension.dat inlined as datalines; first 69 lines of the script (the one-way through three-way main-effects ANOVAs)"
+}

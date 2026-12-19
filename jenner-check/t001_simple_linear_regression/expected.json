@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T12:44:12.811106Z",
+  "_captured_run_id": "r_170d63c32dee411e8b553a10fb7abf7b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DRINKING has 15 observations and 3 variables.",
+    "NOTE: The data set WORK.DIAGNOSTICS has 15 observations and 4 variables.",
+    "NOTE: There were 15 observations read from the data set WORK.DIAGNOSTICS.",
+    "NOTE: There were 1 observations read from the data set WORK.DIAGNOSTICS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
